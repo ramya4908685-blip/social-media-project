@@ -1,0 +1,41 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>socialWorld</title>
+    <link rel="stylesheet" href="{% static 'social/style.css' %}">
+</head>
+<body>
+    <nav class="navbar" style="display: flex; align-items: center; justify-content: space-between; padding: 10px 20px;">
+    <div class="logo">
+        <a href="{% url 'home' %}" style="font-weight: bold; text-decoration: none; font-size: 1.25rem;">✨ ConnectWorld</a>
+    </div>
+
+    <form action="{% url 'search' %}" method="GET" style="display: flex; gap: 5px; flex-grow: 0.5; max-width: 400px; margin: 0 20px;">
+        <input type="text" name="q" placeholder="Search posts or users..." required 
+               style="width: 100%; padding: 6px 12px; border: 1px solid #ccc; border-radius: 20px; outline: none;">
+        <button type="submit" style="padding: 6px 14px; background: #007bff; color: white; border: none; border-radius: 20px; cursor: pointer;">Search</button>
+    </form>
+    <div class="nav-links" style="display: flex; gap: 15px; align-items: center;">
+            <a href="{% url 'home' %}">Home</a>
+            <a href="{% url 'profile' %}">Profile</a>
+            <a href="{% url 'create_post' %}" class="btn-primary" style="color: white; padding: 6px 12px; margin-left: 10px; font-size: 0.85rem; text-decoration: none;">+ Post</a>
+            <a href="/register/">Register</a>
+            {% if user.is_authenticated %}
+                <a href="/logout/" style="color: #ff4d4d;">Logout</a>
+            {% else %}
+                <a href="/login/">Login</a>
+                <a href="/register/">Register</a>
+            {% endif %}
+        </div>
+    </nav>
+
+    <div class="container">
+        {% block content %}
+        {% endblock %}
+    </div>
+
+</body>
+</html>

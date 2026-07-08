@@ -1,0 +1,25 @@
+{% extends 'social/base.html' %}
+
+{% block content %}
+<div class="container" style="max-width: 500px; margin-top: 40px;">
+    <div class="card" style="border: 1px solid #ddd; padding: 20px; border-radius: 8px; background: white;">
+        <h2 style="margin-bottom: 20px; font-size: 1.2rem; font-weight: 700;">Create a Post</h2>
+       
+        <form method="POST" enctype="multipart/form-data"> 
+            {% csrf_token %}
+            
+            <div class="form-group" style="margin-bottom: 15px;">
+                <label style="display: block; font-weight: 600; margin-bottom: 5px;">What's on your mind?</label>
+                <textarea name="content" class="form-control" rows="4" placeholder="Write your post details..." style="width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 4px; resize: vertical;" required></textarea>
+            </div>
+            
+            <div class="form-group" style="margin-top: 15px; margin-bottom: 20px;">
+                <label style="display: block; font-weight: 600; margin-bottom: 5px;">Upload an Image</label>
+                <input type="file" name="image" class="form-control" accept="image/*" style="width: 100%; padding: 6px; border: 1px solid #ccc; border-radius: 4px;">
+            </div>
+            
+            <button type="submit" class="btn-primary" style="width: 100%; padding: 12px; background-color: #007bff; color: white; border: none; border-radius: 25px; font-weight: bold; cursor: pointer;">Publish Post</button>
+        </form>
+    </div>
+</div>
+{% endblock %}
